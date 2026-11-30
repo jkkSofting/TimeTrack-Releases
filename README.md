@@ -8,7 +8,7 @@
 
 **Zeiterfassung für Windows.** Projekte anlegen, Stunden buchen, auswerten – und mit einem Klick zwischen Projekten wechseln. TimeTrack läuft unauffällig im Infobereich der Taskleiste.
 
-Aktuelle Version: **2026.48.1.1** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
+Aktuelle Version: **2026.49.0** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
 
 Dieses Repository enthält die fertigen Installer (unter [Releases](https://github.com/jkkSofting/TimeTrack-Releases/releases)), die Anleitung und die Versionshistorie von TimeTrack.
 
@@ -81,6 +81,16 @@ Eine ausführlichere Erklärung aller Bereiche findest du in TimeTrack selbst un
 ## Changelog
 
 Die Einträge entsprechen der Seite **Hilfe & Neuigkeiten** in der App. Die neueste Version steht oben.
+
+### 2026.49.0 - Tagesgrenze in der SAP-Verrechnung
+
+*30. November 2026*
+
+- **Neu:** Die SAP-Verrechnung kennt jetzt die Tagesgrenze von 10 Stunden: Arbeitest du an einem Tag länger (parallele Buchungen zählen einmal), wird die Zeit danach auf den nächsten Arbeitstag gerechnet, nie auf Samstag, Sonntag, einen Feiertag oder einen Urlaubstag, und dort hinter deine eigenen Buchungen gesetzt. Reicht auch dieser Tag nicht, geht der Rest weiter. Das gilt auch über den Monatswechsel hinweg.
+- **Neu:** Übertragene Stunden sind sichtbar: Die Tageskarte zeigt „↷ +1:00 h übertragen“ oder „↷ −1:00 h übertragen“, Erklärzeilen nennen die beteiligten Tage, übernommene Abschnitte erklären sich im Tooltip, und eine Kennzahl „Übertragen“ summiert den Monat.
+- **Neu:** Beginn und Ende der betroffenen Tage werden angepasst, samt Pause: Wurde die gesetzliche Pause (über 6 Stunden 30 Minuten, über 9 Stunden 45 Minuten) nicht oder nicht ganz gemacht, ergänzt die SAP-Verrechnung sie und verschiebt das Ende entsprechend. Die ergänzte Pause erscheint grau in der Zeitleiste.
+- **Neu:** Neue Karte „Feiertage & Urlaub“ in den Einstellungen: Du wählst dein Bundesland (die gesetzlichen Feiertage kommen dann automatisch, etwa Fronleichnam in Bayern oder der Buß- und Bettag in Sachsen) und trägst Urlaub mit erstem und letztem Tag ein. Beides wird sofort gespeichert. Auf diese Tage wird in der SAP-Verrechnung nichts übertragen; eigene Buchungen an solchen Tagen werden normal verrechnet.
+- **Verbessert:** Buchungen, Auswertungen und Exporte bleiben unverändert; nur die SAP-Verrechnung rechnet mit der Tagesgrenze.
 
 ### 2026.48.1.1 - Korrektur der Filterleiste und Hotfix-Versionen
 
