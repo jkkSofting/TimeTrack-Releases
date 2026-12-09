@@ -8,7 +8,7 @@
 
 **Zeiterfassung für Windows.** Projekte anlegen, Stunden buchen, auswerten – und mit einem Klick zwischen Projekten wechseln. TimeTrack läuft unauffällig im Infobereich der Taskleiste.
 
-Aktuelle Version: **2026.50.0** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
+Aktuelle Version: **2026.50.1** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
 
 Dieses Repository enthält die fertigen Installer (unter [Releases](https://github.com/jkkSofting/TimeTrack-Releases/releases)), die Anleitung und die Versionshistorie von TimeTrack.
 
@@ -81,6 +81,16 @@ Eine ausführlichere Erklärung aller Bereiche findest du in TimeTrack selbst un
 ## Changelog
 
 Die Einträge entsprechen der Seite **Hilfe & Neuigkeiten** in der App. Die neueste Version steht oben.
+
+### 2026.50.1 - Übertrag und Überschuss nur auf Tage mit Buchungen, Buchungstexte kopieren
+
+*9. Dezember 2026*
+
+- **Neu:** Neu in der SAP-Verrechnung: Unter dem Datum jeder Tageskarte kopiert „Texte kopieren“ die Buchungstexte aller Buchungen des Tages in die Zwischenablage, eine Zeile je Buchung. Buchungen, die von früheren Tagen auf den Tag übernommen wurden (über 10 Stunden, Wochenende, Feiertag, Urlaub), sind dabei und stehen zuerst. Ein Rechtsklick kopiert die Zeilen mit Uhrzeit und Projekt, bei Buchungen früherer Tage mit Datum. Buchungen ohne Text fehlen; hat kein Eintrag des Tages einen Text, erscheint die Schaltfläche nicht.
+- **Behoben:** Übertragene Zeit (Zeit über 10 Stunden am Tag sowie Buchungen von Wochenende, Feiertag und Urlaub) kommt nur noch auf Tage, an denen du selbst Buchungen hast. Zuvor entstanden Tage ohne eigene Buchungen, die nur aus übertragener Zeit bestanden. Jetzt wartet die Zeit auf den nächsten Arbeitstag mit Buchungen; gibt es noch keinen, bleibt sie offen, bis du wieder gearbeitet hast.
+- **Behoben:** Hast du an einem Tag schon 10 Stunden gearbeitet, passt kein Wochenendübertrag und kein Überschuss mehr hinein: Beides wandert einen Tag weiter. Der Überschuss bleibt dabei nicht mehr bis zum Monatsende im Speicher liegen, sondern verlängert den nächsten Tag mit Buchungen, nachdem er zuerst mit freier interner Zeit verrechnet wurde. Ist auch dieser Tag voll, geht er noch einen Tag weiter.
+- **Behoben:** Auf einem Tag mit genau 10 Stunden Arbeit, dessen Übertrag komplett weiterwandert, steht die ergänzte Pause (45 Minuten) jetzt hinter dem Tagesende; das Ende im SAP war zuvor um die Pause zu früh.
+- **Verbessert:** Die Tageskarten nennen den von früheren Tagen weitergetragenen Überschuss in einer Erklärzeile, Kennzahlen, Statustext, Hilfe und Hinweise sprechen vom „nächsten Arbeitstag mit Buchungen“.
 
 ### 2026.50.0 - Überschuss am selben Tag abbauen, Wochenende auf Arbeitstage übertragen
 
