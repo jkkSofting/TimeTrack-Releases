@@ -8,7 +8,7 @@
 
 **Zeiterfassung für Windows.** Projekte anlegen, Stunden buchen, auswerten – und mit einem Klick zwischen Projekten wechseln. TimeTrack läuft unauffällig im Infobereich der Taskleiste.
 
-Aktuelle Version: **2026.49.1** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
+Aktuelle Version: **2026.50.0** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
 
 Dieses Repository enthält die fertigen Installer (unter [Releases](https://github.com/jkkSofting/TimeTrack-Releases/releases)), die Anleitung und die Versionshistorie von TimeTrack.
 
@@ -82,9 +82,20 @@ Eine ausführlichere Erklärung aller Bereiche findest du in TimeTrack selbst un
 
 Die Einträge entsprechen der Seite **Hilfe & Neuigkeiten** in der App. Die neueste Version steht oben.
 
-### 2026.49.1 - Rundung verlängert den Tag statt ihn zu überbuchen
+### 2026.50.0 - Überschuss am selben Tag abbauen, Wochenende auf Arbeitstage übertragen
 
 *9. Dezember 2026*
+
+- **Neu:** Überschuss entsteht, wenn mehrere externe Projekte parallel laufen. Was davon am selben Tag nicht mit freier interner Zeit verrechnet wird, baut die SAP-Verrechnung jetzt noch am selben Tag ab: Der Tag wird im SAP um diese Zeit verlängert, genau wie bei der Aufrundung. So passt im SAP alles in den Tag, und der Überschuss wird nicht zu Überstunden.
+- **Neu:** Das geschieht nur, solange der Tag danach höchstens 10 Stunden Arbeit hat. Fehlt durch die Verlängerung die gesetzliche Pause (über 6 Stunden 30 Minuten: 30 Minuten, über 9 Stunden 45 Minuten: 45 Minuten), wird sie ergänzt. Was nicht mehr hineinpasst, bleibt im Überschuss-Speicher und wird wie bisher mit späterer freier interner Zeit verrechnet; was am Monatsende übrig bleibt, sind Überstunden.
+- **Neu:** Abgebaut wird nur der Überschuss des jeweiligen Tages. Überschuss aus früheren Tagen wirkt weiter nur auf spätere freie interne Zeit.
+- **Neu:** Buchungen am Samstag und Sonntag sowie an Feiertagen und Urlaubstagen werden nicht mehr an diesen Tagen verrechnet. Ihre Zeit wird wie übertragene Zeit auf den nächsten möglichen Arbeitstag gerechnet, hinter seine eigenen Buchungen, und beeinflusst dort Beginn, Ende und Pause des Tages. Reicht der Tag wegen der 10-Stunden-Grenze nicht, wandert der Rest auf den nächsten Arbeitstag. Solche Tage haben deshalb keine Tageskarte mehr. Fällt der Tag ans Monatsende, erscheint seine Zeit im folgenden Monat.
+- **Neu:** Neue Kennzahl „Überschuss abgebaut“. Die Zeitleiste der Tageskarten zeigt die Verlängerung in der Überschussfarbe, eine Erklärzeile und der Hinweis „↷“ nennen sie, und die Legende erklärt sie. Übertragene Zeit nennt jetzt den Grund: Wochenende oder mehr als 10 Stunden. In der Stundenbuchung steht der abgebaute Überschuss im Tooltip der gestrichelten SAP-Zeit.
+- **Verbessert:** Die Kennzahl „Arbeitszeit im SAP“ und der Statustext berücksichtigen den abgebauten Überschuss; „Überschuss offen“ bzw. „Überstunden“ zeigt nur noch den Rest, der sich nicht mehr in einen Tag einbauen ließ.
+
+### 2026.49.1 - Rundung verlängert den Tag statt ihn zu überbuchen
+
+*30. November 2026*
 
 - **Neu:** Im SAP wird nie mehr gebucht, als du anwesend warst. Muss aufgerundete Zeit gebucht werden und passt sie nicht in deine Arbeitszeit, verlängert sie den Tag. Fehlt dadurch die gesetzliche Pause, wird sie bei Bedarf ergänzt. Ein Tag wird dabei höchstens 10 Stunden lang, alles darüber wandert wie bisher auf den nächsten Arbeitstag.
 - **Neu:** Aufrundung, die durch externe Zeit oder den Überschuss-Speicher gedeckt ist, ändert nichts: Sie muss nicht gebucht werden und verlängert den Tag deshalb nicht.
