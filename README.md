@@ -8,7 +8,7 @@
 
 **Zeiterfassung für Windows.** Projekte anlegen, Stunden buchen, auswerten – und mit einem Klick zwischen Projekten wechseln. TimeTrack läuft unauffällig im Infobereich der Taskleiste.
 
-Aktuelle Version: **2026.50.1** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
+Aktuelle Version: **2026.50.2** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
 
 Dieses Repository enthält die fertigen Installer (unter [Releases](https://github.com/jkkSofting/TimeTrack-Releases/releases)), die Anleitung und die Versionshistorie von TimeTrack.
 
@@ -81,6 +81,13 @@ Eine ausführlichere Erklärung aller Bereiche findest du in TimeTrack selbst un
 ## Changelog
 
 Die Einträge entsprechen der Seite **Hilfe & Neuigkeiten** in der App. Die neueste Version steht oben.
+
+### 2026.50.2 - Überschuss wird beim Verursacher gebucht, Buchungstexte je Kostenträger
+
+*9. Dezember 2026*
+
+- **Verbessert:** Buchungstexte kopieren: Der Link „Buchungstexte kopieren“ steht jetzt bei jedem Kostenträger im Kasten „Im SAP buchen“ und kopiert nur dessen Buchungstexte (statt aller Buchungen des Tages), eine Zeile je Buchung. Von früheren Tagen übernommene Buchungen sind dabei, ebenso Überschuss, der an einem späteren Tag gebucht wird. Ein Rechtsklick kopiert die Zeilen mit Uhrzeit und Projekt. Der Link unter dem Datum der Tageskarte entfällt.
+- **Behoben:** Überschuss auf einem vollen Tag wurde noch an diesem Tag gebucht: Arbeitest du 10 Stunden und läuft dabei ein zweites externes Projekt parallel (zum Beispiel 15 Minuten mit Aufrundung), standen im SAP mehr Stunden als du anwesend warst. Jetzt trägt das Projekt mit den meisten Tagesstunden die reale Zeit, die Zeit des anderen ist Überschuss und steht an diesem Tag nicht in den Zeilen. Sie wird am nächsten Tag mit Buchungen gebucht, beim Projekt, das sie verursacht hat (Hinweis „Überschuss von früher“), und verrechnet sich dort zuerst mit freier interner Zeit. Die Zeile des vollen Tages zeigt „Überschuss: wird später gebucht“.
 
 ### 2026.50.1 - Übertrag und Überschuss nur auf Tage mit Buchungen, Buchungstexte kopieren
 
