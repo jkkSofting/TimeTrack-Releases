@@ -8,7 +8,7 @@
 
 **Zeiterfassung für Windows.** Projekte anlegen, Stunden buchen, auswerten – und mit einem Klick zwischen Projekten wechseln. TimeTrack läuft unauffällig im Infobereich der Taskleiste.
 
-Aktuelle Version: **2026.49.0** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
+Aktuelle Version: **2026.49.1** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
 
 Dieses Repository enthält die fertigen Installer (unter [Releases](https://github.com/jkkSofting/TimeTrack-Releases/releases)), die Anleitung und die Versionshistorie von TimeTrack.
 
@@ -81,6 +81,19 @@ Eine ausführlichere Erklärung aller Bereiche findest du in TimeTrack selbst un
 ## Changelog
 
 Die Einträge entsprechen der Seite **Hilfe & Neuigkeiten** in der App. Die neueste Version steht oben.
+
+### 2026.49.1 - Rundung verlängert den Tag statt ihn zu überbuchen
+
+*9. Dezember 2026*
+
+- **Neu:** Im SAP wird nie mehr gebucht, als du anwesend warst. Muss aufgerundete Zeit gebucht werden und passt sie nicht in deine Arbeitszeit, verlängert sie den Tag. Fehlt dadurch die gesetzliche Pause, wird sie bei Bedarf ergänzt. Ein Tag wird dabei höchstens 10 Stunden lang, alles darüber wandert wie bisher auf den nächsten Arbeitstag.
+- **Neu:** Aufrundung, die durch externe Zeit oder den Überschuss-Speicher gedeckt ist, ändert nichts: Sie muss nicht gebucht werden und verlängert den Tag deshalb nicht.
+- **Neu:** Die Tageskarten zeigen zuerst deine tatsächlich gebuchte Zeit („Gebucht“). Ist der Tag im SAP anders, steht darunter hervorgehoben die neue Zeit „Im SAP“ mit Ende und Dauer. Tage, an denen nur übernommene Zeit liegt, sagen „keine eigenen Buchungen“.
+- **Neu:** Neue Kennzahlen in der SAP-Verrechnung: „Arbeitszeit im SAP“ und „Tag verlängert“. Die Kennzahl „Arbeitszeit“ zeigt jetzt die tatsächlich gebuchte Zeit.
+- **Neu:** In der Stundenbuchung hängt am Ende des Tages gestrichelt die Zeit, die der Tag im SAP länger ist als gebucht: durch Aufrundung, ergänzte Pause oder von früheren Tagen übernommene Zeit. Der Tooltip schlüsselt auf, woher sie kommt. So siehst du auf einen Blick, wie sich deine Zeiten verändern.
+- **Verbessert:** Die Zeitleisten der Tageskarten reichen jetzt bis zum neuen Ende im SAP, und die Erklärzeilen nennen die Verlängerung ausdrücklich.
+- **Neu:** Die Übersicht über den Tageskarten (Kennzahlen, Legende und Monatssumme je Kostenträger) lässt sich mit dem Knopf „Übersicht ausblenden“ in der Kopfzeile der SAP-Verrechnung ausblenden und wieder einblenden. Die Wahl wird gemerkt.
+- **Neu:** Eingetragene Stunden abhaken: In „Im SAP buchen“ jeder Tageskarte hat jeder Kostenträger ein Häkchen „Im SAP schon eingetragen“. Sind alle Zeilen eines Tages abgehakt, steht dort „✓ eingetragen“. Die neue Kennzahl „Schon eingetragen“ zeigt, wie viele der zu buchenden Stunden des Monats schon im SAP stehen. Die Häkchen werden in der Datenbank gespeichert und sind Teil der Sicherung. Ändert sich die zu buchende Zeit einer Zeile nach dem Abhaken (neue Buchung, andere Rundung), gilt sie wieder als offen.
 
 ### 2026.49.0 - Tagesgrenze in der SAP-Verrechnung
 
