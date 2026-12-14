@@ -8,7 +8,7 @@
 
 **Zeiterfassung für Windows.** Projekte anlegen, Stunden buchen, auswerten – und mit einem Klick zwischen Projekten wechseln. TimeTrack läuft unauffällig im Infobereich der Taskleiste.
 
-Aktuelle Version: **2026.50.2** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
+Aktuelle Version: **2026.51.0** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
 
 Dieses Repository enthält die fertigen Installer (unter [Releases](https://github.com/jkkSofting/TimeTrack-Releases/releases)), die Anleitung und die Versionshistorie von TimeTrack.
 
@@ -81,6 +81,15 @@ Eine ausführlichere Erklärung aller Bereiche findest du in TimeTrack selbst un
 ## Changelog
 
 Die Einträge entsprechen der Seite **Hilfe & Neuigkeiten** in der App. Die neueste Version steht oben.
+
+### 2026.51.0 - Höchste Arbeitsstunden pro Woche, Rundung auf die Tagessumme
+
+*14. Dezember 2026*
+
+- **Neu:** Unter „Einstellungen“ → „Arbeitszeit & Kalender“ legst du fest, wie viele Stunden du höchstens pro Woche arbeiten darfst. Ab Werk sind es 48.
+- **Neu:** Kommt eine Woche (Montag bis Sonntag, ohne Pausen) über diese Stunden, schneidet die SAP-Verrechnung den Rest am Freitag bzw. am letzten Arbeitstag ab und rechnet ihn auf den nächsten Tag mit Buchungen. Dort gelten die gewohnten Regeln: hinter deinen eigenen Buchungen, mit Tagesgrenze von 10 Stunden und ergänzter Pause. Auch aufgerundete Zeit und abgebauter Überschuss zählen mit. Die Tageskarten nennen die Wochenstunden als Grund; deine Buchungen bleiben unverändert.
+- **Neu:** Unter „Einstellungen“ → „Arbeitszeit & Kalender“ → „Rundung anwenden auf“ wählst du, ob die Rundung der Projekte auf die Tagessumme je Kostenträger oder auf jede einzelne Buchung wirkt. Das gilt für SAP-Verrechnung, Stundenbuchung, die Spalte „Stunden“ (Gerundet) unter „Projekte“ und den Tätigkeitsnachweis.
+- **Verbessert:** Standard ist jetzt die Tagessumme: Die Buchungen aller Projekte eines Kostenträgers werden je Tag (intern und extern getrennt) zusammengezählt und einmal aufgerundet (bei 15 Minuten: 2 + 17 Minuten → 30 statt 15 + 30). Projekte ohne Kostenträger werden einzeln gerundet. Das gilt auch für frühere Monate; bereits abgehakte SAP-Zeilen, deren Zeit sich dadurch ändert, erscheinen wieder als offen. Für das bisherige Verhalten wähle „jede einzelne Buchung“.
 
 ### 2026.50.2 - Überschuss wird beim Verursacher gebucht, Buchungstexte je Kostenträger
 
