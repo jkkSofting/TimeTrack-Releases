@@ -8,7 +8,7 @@
 
 **Zeiterfassung für Windows.** Projekte anlegen, Stunden buchen, auswerten – und mit einem Klick zwischen Projekten wechseln. TimeTrack läuft unauffällig im Infobereich der Taskleiste.
 
-Aktuelle Version: **2026.51.0** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
+Aktuelle Version: **2026.51.1** &nbsp;·&nbsp; [**Zum Download**](https://github.com/jkkSofting/TimeTrack-Releases/releases/latest)
 
 Dieses Repository enthält die fertigen Installer (unter [Releases](https://github.com/jkkSofting/TimeTrack-Releases/releases)), die Anleitung und die Versionshistorie von TimeTrack.
 
@@ -81,6 +81,14 @@ Eine ausführlichere Erklärung aller Bereiche findest du in TimeTrack selbst un
 ## Changelog
 
 Die Einträge entsprechen der Seite **Hilfe & Neuigkeiten** in der App. Die neueste Version steht oben.
+
+### 2026.51.1
+
+*17. Dezember 2026*
+
+- **Verbessert:** Rundung auf die Tagessumme: Gerundet wird jetzt erst am Ende des Tages. Die SAP-Verrechnung rechnet den Tag mit deinen echten Zeiten, zählt je Kostenträger alles zusammen, was an diesem Tag zu buchen ist (samt übertragener Zeit), und rundet diese Summe auf. Aufgerundete externe Zeit deckt weiterhin die interne Zeit ab, die parallel lief (15 Minuten intern und parallel 12 Minuten extern: 15 Minuten extern, intern nichts). Sie erzeugt aber keinen Überschuss mehr.
+- **Verbessert:** Passen nicht mehr alle Aufrundungen in die 10 Stunden (oder deine Wochenstunden), behält jeder Kostenträger seine vollen Einheiten, und aufgerundet wird zuerst der mit der meisten Zeit. Der Rest der anderen wandert auf den nächsten Tag mit Buchungen und wird dort vor dem Runden dazugezählt (Hinweis „passt nicht mehr: nächster Tag“). Bereits abgehakte SAP-Zeilen, deren Zeit sich dadurch ändert, erscheinen wieder als offen.
+- **Behoben:** Die Aufrundung einer Buchung überlappte die nächste und wurde dann wie parallele Arbeit behandelt: Die Zeile des Kostenträgers blieb krumm (zum Beispiel 9:20 h statt 9:30 h). Übertragene Zeit brachte wegen der minutengenauen 10-Stunden-Grenze ebenfalls krumme Werte.
 
 ### 2026.51.0 - Höchste Arbeitsstunden pro Woche, Rundung auf die Tagessumme
 
